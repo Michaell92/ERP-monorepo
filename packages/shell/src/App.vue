@@ -1,7 +1,7 @@
-<script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
-</script>
-
 <template>
-  <HelloWorld />
+    <nav>
+        <RouterLink to="/dashboard">Dashboard</RouterLink>
+        <RouterLink to="/settings">Settings</RouterLink>
+    </nav>
+    <RouterView />
 </template>
