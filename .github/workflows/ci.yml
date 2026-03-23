@@ -1,0 +1,46 @@
+name: CI
+
+on:
+    push:
+        branches: [master]
+    pull_request:
+        branches: [master]
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Setup Node
+              uses: actions/setup-node@v4
+              with:
+                  node-version-file: '.nvmrc'
+
+            - name: Setup pnpm
+              uses: pnpm/action-setup@v3
+              with:
+                  version: 9
+
+            - name: Install dependencies
+              run: pnpm install
+
+            - name: Typecheck
+              run: pnpm -r run typecheck
+
+            - name: Build shared
+              run: pnpm --filter @mfe/shared build
+
+            - name: Build dashboard MFE
+              run: pnpm --filter @mfe/mfe-dashboard build
+
+            - name: Build settings MFE
+              run: pnpm --filter @mfe/mfe-settings build
+
+            - name: Build shell
+              run: pnpm --filter @mfe/shell build
+              env:
+                  VITE_DASHBOARD_URL: ${{ secrets.VITE_DASHBOARD_URL }}
+                  VITE_SETTINGS_URL: ${{ secrets.VITE_SETTINGS_URL }}

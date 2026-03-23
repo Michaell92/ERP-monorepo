@@ -8,7 +8,9 @@
     },
     "scripts": {
         "dev": "pnpm --parallel -r run dev",
-        "build": "pnpm --filter shared build && pnpm --filter mfe-dashboard build && pnpm --filter mfe-settings build && pnpm --filter shell build",
+        "build": "pnpm --filter @mfe/shared build && pnpm --filter @mfe/mfe-dashboard build && pnpm --filter @mfe/mfe-settings build && pnpm --filter @mfe/shell build",
+        "build:staging": "pnpm --filter @mfe/shared build && pnpm --filter @mfe/mfe-dashboard build && pnpm --filter @mfe/mfe-settings build && pnpm --filter @mfe/shell build --mode staging",
+        "build:production": "pnpm --filter @mfe/shared build && pnpm --filter @mfe/mfe-dashboard build && pnpm --filter @mfe/mfe-settings build && pnpm --filter @mfe/shell build --mode production",
         "lint": "pnpm -r run lint",
         "typecheck": "pnpm -r run typecheck"
     },
