@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+packages/shell/.env.staging
+packages/shell/.env.production
