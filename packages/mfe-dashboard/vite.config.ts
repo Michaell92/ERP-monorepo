@@ -10,6 +10,7 @@ export default defineConfig({
             filename: 'remoteEntry.js',
             exposes: {
                 './DashboardApp': './src/App.vue',
+                './routes': './src/router.ts',
             },
             shared: ['vue', 'vue-router', 'pinia'],
         }),

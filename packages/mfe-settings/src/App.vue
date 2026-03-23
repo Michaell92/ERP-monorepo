@@ -1,6 +1,10 @@
 <template>
     <div>
         <h1>Settings MFE</h1>
-        <p>This is the settings app.</p>
+        <nav>
+            <RouterLink to="/settings">Profile</RouterLink>
+            <RouterLink to="/settings/preferences">Preferences</RouterLink>
+        </nav>
+        <RouterView />
     </div>
 </template>
