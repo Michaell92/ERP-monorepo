@@ -1,18 +1,36 @@
 import { createApp } from 'vue';
 import { createPinia } from 'pinia';
-import { createRouter, createWebHistory } from 'vue-router';
+import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router';
 import App from './App.vue';
 
 async function bootstrap() {
-    const dashboardModule = await import('mfe_dashboard/routes');
-    const settingsModule = await import('mfe_settings/routes');
+    const routes: RouteRecordRaw[] = [{ path: '/', redirect: '/dashboard' }];
 
-    const dashboardRoutes = dashboardModule.default.routes;
-    const settingsRoutes = settingsModule.default.routes;
+    try {
+        const dashboardModule = await import('mfe_dashboard/routes');
+        routes.push(...dashboardModule.default.routes);
+    } catch (e) {
+        console.error('Dashboard MFE failed to load:', e);
+        routes.push({
+            path: '/dashboard',
+            component: () => import('./views/MfeDown.vue'),
+        });
+    }
+
+    try {
+        const settingsModule = await import('mfe_settings/routes');
+        routes.push(...settingsModule.default.routes);
+    } catch (e) {
+        console.error('Settings MFE failed to load:', e);
+        routes.push({
+            path: '/settings',
+            component: () => import('./views/MfeDown.vue'),
+        });
+    }
 
     const router = createRouter({
         history: createWebHistory(),
-        routes: [{ path: '/', redirect: '/dashboard' }, ...dashboardRoutes, ...settingsRoutes],
+        routes,
     });
 
     const app = createApp(App);
